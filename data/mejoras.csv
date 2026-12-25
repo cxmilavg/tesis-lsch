@@ -1,0 +1,4 @@
+Problema,Causa,Cambio,Resultado
+Los videos largos se congelaban,El límite de 304 cuadros era una configuración,Generar hasta 608 cuadros y unir tramos en los más largos,La calidad se mantiene después del cuadro 304
+Las señas se veían apuradas,Todas las transiciones duraban 7 cuadros,Duración según la distancia que recorre la mano,Las transiciones demasiado rápidas bajaron de 46 % a 25 %
+La expresión facial no se veía,El video usaba una base facial equivocada,Usar la base correcta y agregar un primer plano,La cara del video corresponde a los datos

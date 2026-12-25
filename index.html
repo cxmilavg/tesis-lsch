@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Generación de Lengua de Señas Chilena</title>
+  <meta name="description" content="Generación de Lengua de Señas Chilena mediante Modelos de Lenguaje Multilingües y Recuperación Aumentada">
+  <!-- Pide a los buscadores que no muestren el sitio. No lo hace privado. Borra esta línea para que aparezca. -->
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="data:,">
+  <link rel="preload" href="assets/fonts/source-serif-4-700.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/inter-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+
+  <nav class="menu" aria-label="Secciones">
+    <ul>
+      <li hidden><a href="#video">Video</a></li>
+      <li><a href="#resumen">Resumen</a></li>
+      <li><a href="#signspark">Punto de partida</a></li>
+      <li><a href="#poses">Poses</a></li>
+      <li><a href="#ajuste">Ajuste</a></li>
+      <li><a href="#olvido">Olvido</a></li>
+      <li><a href="#mejoras">Mejoras</a></li>
+      <li><a href="#modos">Modos</a></li>
+      <li><a href="#glosas">Glosas</a></li>
+      <li><a href="#limites">Límites</a></li>
+      <li><a href="#bitacora">Bitácora</a></li>
+    </ul>
+  </nav>
+
+  <main id="contenido">
+    <header class="portada">
+      <p class="portada__proyecto">FONDECYT Regular N.º&nbsp;1250344</p>
+      <h1>Generación de Lengua de Señas Chilena mediante Modelos de Lenguaje Multilingües y Recuperación Aumentada</h1>
+      <p class="portada__autoras">Camila Vera<sup>1</sup> · Ana Aguilera<sup>2</sup></p>
+      <p class="portada__afiliacion"><sup>1</sup> Ingeniería Civil Eléctrica y Magíster en Ciencia de Datos, Universidad de Chile</p>
+      <p class="portada__afiliacion"><sup>2</sup> Escuela de Ingeniería Informática, Universidad de Valparaíso</p>
+      <!-- Escribe el enlace en href. Un botón con href vacío no se muestra. -->
+      <p class="portada__botones">
+        <a class="pildora" href="">Código</a>
+        <a class="pildora" href="">Documento</a>
+      </p>
+      <noscript><p class="aviso-datos">Los videos, las tablas y la bitácora de esta página necesitan JavaScript.</p></noscript>
+    </header>
+
+    <!-- Aparece sola cuando data/videos.json tiene un video en la sección "video". -->
+    <section id="video" class="seccion seccion--principal" aria-label="Video principal" hidden>
+      <div class="ancho" data-videos="video"></div>
+    </section>
+
+    <section id="resumen" class="seccion" aria-labelledby="t-resumen">
+      <div class="columna">
+        <p class="tema">Resumen</p>
+        <h2 id="t-resumen">El modelo se adapta a la LSCh, pero aún no supera con claridad a una interpolación simple</h2>
+        <p>Esta tesis busca que un avatar 3D produzca Lengua de Señas Chilena (LSCh) desde una frase en español. El punto de partida es SignSparK, un modelo publicado y entrenado con otras lenguas de señas.</p>
+        <p>El trabajo siguió este orden: comprobar que la réplica da las cifras de los autores, extraer las poses del corpus chileno, ajustar el modelo con ellas y corregir los problemas que se veían en los videos. Después se ajustó un traductor de español a glosas, para poder partir solo de texto.</p>
+      </div>
+      <div class="ancho">
+        <ul class="hallazgos">
+          <li><h3>Ajustar el modelo con LSCh reduce el error entre 5&nbsp;% y 14&nbsp;%</h3><p>La comparación es contra SignSparK sin ajustar, con 866 clips de cinco personas que el modelo no vio. <a href="#ajuste">Ver el ajuste a LSCh</a></p></li>
+          <li><h3>Mezclar LSCh con otras lenguas evita que el modelo las olvide</h3><p>Entrenar solo con LSCh empeora las otras lenguas entre 12&nbsp;% y 31&nbsp;%. Con un 25&nbsp;% de datos de esas lenguas, el cambio queda dentro de ±5&nbsp;% y el rendimiento en LSCh es casi el mismo. <a href="#olvido">Ver la comparación</a></p></li>
+          <li><h3>Una interpolación simple sigue siendo difícil de superar</h3><p>Con poses clave reales, unir las poses con líneas rectas da errores parecidos a los del modelo ajustado. Todavía no se puede afirmar que el modelo sea mejor. <a href="#limites">Ver los límites</a></p></li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="signspark" class="seccion seccion--banda" aria-labelledby="t-signspark">
+      <div class="columna">
+        <p class="tema">01 · Punto de partida</p>
+        <h2 id="t-signspark">SignSparK completa el movimiento entre poses clave, y su réplica coincide con los autores salvo en un caso</h2>
+        <p>De cada seña, SignSparK recibe tres poses clave: inicio, mitad y final. Con ellas genera los cuadros que faltan mediante <i lang="en">flow matching</i>, incluida la transición a la seña siguiente.</p>
+      </div>
+      <div class="ancho">
+        <figure class="poses">
+          <div class="poses__marco" tabindex="0" role="region" aria-label="Esquema de poses clave">
+            <img src="assets/poses-clave.svg" width="1054" height="132" alt="Diecisiete figuras en secuencia: primera seña, transición y segunda seña. Las seis poses clave están en azul intenso y las intermedias en azul claro.">
+          </div>
+          <figcaption>Las poses clave están en azul intenso y los cuadros que genera el modelo, en azul claro.</figcaption>
+        </figure>
+      </div>
+      <div class="columna">
+        <p>Antes de usarlo con LSCh se evaluaron los modelos publicados, sin entrenar, para comprobar que se obtienen las cifras de los autores.</p>
+        <p class="conclusion">Las cifras coinciden, con una excepción: el JPE de mano en CSL-Daily con señas de entrenamiento (6,53 frente a 6,24). No se debe a la semilla ni a la convención de medida. Lo más probable es una diferencia en los datos, pero no está comprobado.</p>
+      </div>
+      <div class="ancho" data-videos="signspark"></div>
+      <div class="ancho">
+        <details>
+          <summary>Ver las tablas de la réplica de SignSparK</summary>
+          <div data-tabla="data/signspark_bt.csv" data-titulo="BLEU-4 por retrotraducción" data-sentido="mayor"></div>
+          <p class="nota">“Generado” usa poses clave tomadas del video real.</p>
+          <div data-tabla="data/signspark_dtw.csv" data-titulo="Error de pose (DTW) al generar con señas del diccionario" data-sentido="menor" data-grupos="2"></div>
+          <p class="nota">“Entrenamiento” toma las señas de otros videos. “Mejor caso” es la cota favorable que definen los autores. La tabla muestra la variante con tres poses clave por seña; la variante densa se comporta igual.</p>
+        </details>
+      </div>
+    </section>
+
+    <section id="poses" class="seccion" aria-labelledby="t-poses">
+      <div class="columna">
+        <p class="tema">02 · Extracción de poses</p>
+        <h2 id="t-poses">El corpus chileno quedó en 8.153 clips con poses 3D, de 36 personas</h2>
+        <p>El modelo se ajusta con poses, no con video. Por eso el paso siguiente fue extraer las poses 3D de cuerpo, manos y cara de todo el corpus de LSCh.</p>
+        <p>Se usaron las mismas herramientas que describen los autores de SignSparK. Así la LSCh no llega en un formato distinto al de las otras lenguas.</p>
+      </div>
+      <div class="ancho">
+        <ol class="flujo">
+          <li><h3>Corpus de LSCh</h3><p>Videos de personas que señan.</p></li>
+          <li><h3>Extracción</h3><p>Poses 3D de cuerpo, manos y cara.</p></li>
+          <li><h3>División por persona</h3><p>Nadie aparece en dos conjuntos.</p></li>
+          <li><h3>Ajuste</h3><p>El modelo aprende de las poses.</p></li>
+        </ol>
+      </div>
+      <div class="ancho" data-videos="poses"></div>
+      <div class="columna">
+        <div data-tabla="data/corpus.csv" data-titulo="Clips y personas por conjunto" data-total></div>
+        <p class="nota">Como la división es por persona, el test mide al modelo con gente que no vio al entrenar.</p>
+      </div>
+    </section>
+
+    <section id="ajuste" class="seccion seccion--banda" aria-labelledby="t-ajuste">
+      <div class="columna">
+        <p class="tema">03 · Ajuste a LSCh (<i lang="en">fine-tuning</i>)</p>
+        <h2 id="t-ajuste">Ajustar con LSCh reduce el error entre 5&nbsp;% y 14&nbsp;%</h2>
+        <p>Con las poses listas, se partió del modelo publicado y se siguió entrenando solo con datos de LSCh. Es la forma más directa de adaptarlo. En esta página se llama estrategia&nbsp;A.</p>
+        <p>El gráfico la compara con el modelo publicado y con una interpolación lineal, que une las poses clave con líneas rectas, sin aprender nada.</p>
+      </div>
+      <div class="ancho" data-barras="data/lsch_test.csv" data-titulo="Error de pose (DTW) en test de LSCh, 866 clips" data-mejor="menor" data-destacar="Ajustado, estrategia A"></div>
+      <div class="columna">
+        <p>Frente al modelo publicado, A reduce el error en las cuatro métricas: 10,9&nbsp;%, 11,8&nbsp;%, 14,3&nbsp;% y 5,3&nbsp;%.</p>
+        <p class="conclusion">Frente a la interpolación lineal no hay un ganador claro. En test, A gana en tres de cuatro métricas, pero en validación gana la interpolación en todas.</p>
+      </div>
+      <div class="ancho" data-videos="ajuste"></div>
+      <div class="ancho">
+        <details>
+          <summary>Ver las tablas completas y los resultados según el largo del clip</summary>
+          <div data-tabla="data/lsch_test.csv" data-titulo="Error de pose (DTW) en test de LSCh, 866 clips" data-mejor="menor"></div>
+          <div data-tabla="data/lsch_largo.csv" data-titulo="Error de pose (DTW) según el largo del clip" data-mejor="menor" data-grupos="1"></div>
+          <p class="nota">En los clips largos, la interpolación lineal obtiene el menor error en las cuatro métricas.</p>
+        </details>
+      </div>
+      <div class="columna" id="metricas">
+        <h3>Cómo leer las métricas</h3>
+        <ul>
+          <li><strong>Error de pose (DTW):</strong> distancia entre las articulaciones generadas y las reales, después de alinear ambas secuencias en el tiempo. Menor es mejor.</li>
+          <li><strong>PA y JPE:</strong> PA corrige antes la posición, la rotación y la escala, así que mide la forma de la pose. JPE alinea solo la posición de la raíz, así que también penaliza una orientación equivocada.</li>
+          <li><strong>BLEU-4 por retrotraducción:</strong> un modelo traduce las señas de vuelta a texto y se compara con la frase original. Mayor es mejor. Se lee contra el valor de las poses reales, que hace de techo.</li>
+        </ul>
+        <p>Los valores de DTW solo se comparan dentro de una misma tabla, porque dependen de cómo se alinean las poses y del largo de los clips.</p>
+      </div>
+    </section>
+
+    <section id="olvido" class="seccion" aria-labelledby="t-olvido">
+      <div class="columna">
+        <p class="tema">04 · Olvido de las otras lenguas</p>
+        <h2 id="t-olvido">Mezclar lenguas evita que el modelo olvide las que ya conocía</h2>
+        <p>El primer ajuste tuvo un costo: en CSL-Daily y How2Sign, dos corpus de otras lenguas de señas, el error subió entre 12&nbsp;% y 31&nbsp;%.</p>
+        <p>Entonces se repitió el ajuste con un 25&nbsp;% de datos de esos dos corpus en cada lote. Es la estrategia&nbsp;B.</p>
+        <div data-tabla="data/olvido.csv" data-titulo="Cambio del error frente al modelo publicado"></div>
+        <p class="conclusion">Se eligió B como modelo final. En LSCh su error queda entre 0,1&nbsp;% y 0,9&nbsp;% por encima del de A, un empate en la práctica, y conserva las otras lenguas.</p>
+      </div>
+      <div class="ancho" data-videos="olvido"></div>
+    </section>
+
+    <section id="mejoras" class="seccion seccion--banda" aria-labelledby="t-mejoras">
+      <div class="columna">
+        <p class="tema">05 · Mejoras en la generación</p>
+        <h2 id="t-mejoras">Videos más largos, transiciones más naturales y cara visible</h2>
+        <p>Las métricas no muestran todo. Al ver los videos generados se notaban tres problemas, y cada uno tenía una causa distinta.</p>
+      </div>
+      <div class="ancho" data-videos="mejoras"></div>
+      <div class="ancho" data-tabla="data/mejoras.csv" data-titulo="Tres problemas que se notaban al ver los videos generados" data-texto></div>
+      <div class="columna">
+        <p>También se ajustó la red de la cara, con la misma mezcla de lenguas de la estrategia B. El error en los labios bajó 5&nbsp;% con poses clave y 16&nbsp;% con solo texto.</p>
+      </div>
+    </section>
+
+    <section id="modos" class="seccion" aria-labelledby="t-modos">
+      <div class="columna">
+        <p class="tema">06 · Videos según el modo</p>
+        <h2 id="t-modos">El video depende de dónde salen las poses clave</h2>
+        <p>El sistema puede generar un video de tres modos. Del primero al último se le entrega menos información, y cada paso que se agrega puede sumar errores.</p>
+      </div>
+      <div class="ancho">
+        <ul class="modos">
+          <li>
+            <h3>Con poses clave reales</h3>
+            <ol class="cadena"><li>Video real</li><li>Poses clave</li><li class="comun">SignSparK</li><li class="comun">Avatar</li></ol>
+            <p>Sirve para medir cuánto movimiento recupera el modelo. Necesita un video de la frase, así que no sirve para frases nuevas.</p>
+          </li>
+          <li>
+            <h3>Con señas del diccionario</h3>
+            <ol class="cadena"><li>Glosas</li><li>Diccionario</li><li>Poses clave</li><li class="comun">SignSparK</li><li class="comun">Avatar</li></ol>
+            <p>No necesita un video de la frase. Cada glosa entrega una seña real, y el modelo genera las transiciones.</p>
+          </li>
+          <li>
+            <h3>Desde texto</h3>
+            <ol class="cadena"><li>Frase en español</li><li>Traductor y reglas</li><li>Glosas</li><li>Diccionario</li><li>Poses clave</li><li class="comun">SignSparK</li><li class="comun">Avatar</li></ol>
+            <p>Es el uso que se busca: basta una frase. También arrastra los errores del traductor.</p>
+          </li>
+        </ul>
+      </div>
+      <div class="columna">
+        <h3>La misma frase, con poses clave reales y con el diccionario</h3>
+        <p>En estos tres ejemplos, la versión con señas del diccionario dura menos que la que parte del video real.</p>
+      </div>
+      <div class="ancho" data-videos="modos"></div>
+      <div class="columna">
+        <h3>Desde una frase en español</h3>
+        <p>Estas frases no parten de ningún video. El traductor escribe las glosas y el diccionario pone las señas.</p>
+      </div>
+      <div class="ancho" data-videos="texto"></div>
+      <div class="columna">
+        <p class="conclusion">Los tres modos le entregan poses clave al modelo. Sin ellas, solo con texto, el error es unas cuatro veces mayor.</p>
+      </div>
+    </section>
+
+    <section id="glosas" class="seccion seccion--banda" aria-labelledby="t-glosas">
+      <div class="columna">
+        <p class="tema">07 · De texto a glosas</p>
+        <h2 id="t-glosas">El traductor de texto a glosas todavía se equivoca mucho</h2>
+        <p>Para generar desde texto hay que traducir la frase a glosas de LSCh, porque el diccionario se busca por glosa. Se ajustó un modelo mBART con los pares de texto y glosas del entrenamiento de LSCh. Se entrenó 80 épocas y se guardó la 42, la de mejor BLEU-4 en validación.</p>
+        <div data-tabla="data/texto_a_glosas.csv" data-titulo="Glosas del traductor en LSCh, sin reglas" data-total></div>
+        <p class="nota">En BLEU, mayor es mejor. WER es el porcentaje de error por palabra: menor es mejor. El resultado que cuenta es el de test, porque con validación se eligió la época.</p>
+        <p class="conclusion">Se equivoca sobre todo en números y nombres propios. Por eso después se escribieron reglas para números, nombres y lugares, que solo se usan al generar videos desde texto. Las cifras de la tabla no las incluyen.</p>
+      </div>
+      <div class="ancho" data-videos="glosas"></div>
+      <div class="ancho">
+        <details>
+          <summary>Ver los ajustes del entrenamiento</summary>
+          <dl class="ficha">
+            <dt>Lote</dt><dd>256 oraciones</dd>
+            <dt>Tasa de aprendizaje</dt><dd>8 × 10<sup>−6</sup></dd>
+            <dt>Suavizado de etiquetas</dt><dd>0,2</dd>
+            <dt>Búsqueda al traducir</dt><dd><i lang="en">Beam</i> de 4 alternativas</dd>
+          </dl>
+        </details>
+      </div>
+    </section>
+
+    <section id="limites" class="seccion" aria-labelledby="t-limites">
+      <div class="columna">
+        <p class="tema">08 · Límites y trabajo pendiente</p>
+        <h2 id="t-limites">Falta comprobar con señantes si las señas se entienden</h2>
+        <ul>
+          <li><strong>Comprensión.</strong> Falta la evaluación con señantes de LSCh, que es la que dirá si las señas se entienden.</li>
+          <li><strong>Interpolación lineal.</strong> En test, A gana en tres de cuatro métricas, pero en validación gana la interpolación en todas. No es concluyente.</li>
+          <li><strong>Las métricas de LSCh usan poses clave del video real.</strong> Miden cuánto movimiento recupera el modelo, no el uso real, donde solo hay texto.</li>
+          <li><strong>Solo texto.</strong> Sin poses clave, el error es unas cuatro veces mayor.</li>
+          <li><strong>De texto a glosas.</strong> El traductor, sin reglas, tiene un WER de 81,8&nbsp;% en test, y sus glosas son la entrada del diccionario.</li>
+          <li><strong>Expresión de la oración.</strong> Una pregunta o una negación se marcan con la cara, y las glosas no incluyen esa información.</li>
+        </ul>
+        <div data-tabla="data/etapas.csv" data-titulo="Estado del trabajo"></div>
+      </div>
+      <div class="ancho" data-videos="limites"></div>
+    </section>
+
+    <section id="bitacora" class="seccion seccion--banda" aria-labelledby="t-bitacora">
+      <div class="columna">
+        <p class="tema">Bitácora</p>
+        <h2 id="t-bitacora">Qué se cambió, por qué y qué resultó</h2>
+        <p>El detalle de cada avance, del más nuevo al más antiguo.</p>
+      </div>
+      <div class="ancho" data-bitacora="data/bitacora.json"></div>
+    </section>
+  </main>
+
+  <footer class="cierre">
+    <p>Trabajo en desarrollo: las cifras pueden cambiar.</p>
+  </footer>
+</body>
+</html>

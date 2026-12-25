@@ -1,0 +1,61 @@
+{
+  "avances": [
+    {
+      "fecha": "2026-12-23",
+      "titulo": "Primer traductor de texto a glosas para LSCh",
+      "resumen": "Ya se puede partir de una frase en español, pero el traductor se equivoca mucho.",
+      "que_se_hizo": "Se ajustó un modelo mBART con los pares de texto y glosas del entrenamiento de LSCh. Se entrenó 80 épocas y se guardó la 42, la de mejor BLEU-4 en validación.",
+      "por_que": "Para usar el diccionario hay que traducir la frase a glosas de LSCh.",
+      "que_resulto": "En test, con 865 oraciones, obtuvo BLEU-1 de 41,9, BLEU-4 de 14,9 y WER de 81,8 %. Se equivoca sobre todo en números y nombres propios. Por eso después se escribieron reglas para números, nombres y lugares, que solo se usan al generar videos desde texto. Estas cifras no las incluyen."
+    },
+    {
+      "fecha": "2026-12-13",
+      "titulo": "Videos más largos, transiciones más naturales y cara visible",
+      "resumen": "Se corrigieron tres problemas que se notaban al ver los videos generados.",
+      "que_se_hizo": [
+        "Se amplió la generación de 304 a 608 cuadros, y los clips más largos se arman por tramos.",
+        "La duración de cada transición ahora depende de la distancia que recorre la mano.",
+        "Se corrigió la base facial del video y se ajustó la red de la cara con LSCh."
+      ],
+      "por_que": "Los videos largos se congelaban, las señas del diccionario se veían apuradas y la expresión facial no correspondía a los datos.",
+      "que_resulto": "La calidad se mantiene después del cuadro 304. Las transiciones demasiado rápidas bajaron de 46 % a 25 % sin cambiar la precisión. El error en los labios bajó 5 % con poses clave y 16 % con solo texto.",
+      "que_sigue": "Traducir de texto a glosas en LSCh, para generar desde una frase en español."
+    },
+    {
+      "fecha": "2026-12-12",
+      "titulo": "El ajuste con varias lenguas queda como modelo final",
+      "resumen": "Rinde casi igual en LSCh y no olvida las otras lenguas.",
+      "que_se_hizo": "Se repitió el ajuste con un 25 % de datos de How2Sign y CSL-Daily en cada lote (estrategia B).",
+      "por_que": "La estrategia A empeoraba las lenguas que el modelo ya conocía.",
+      "que_resulto": "En LSCh, B queda entre 0,1 % y 0,9 % por encima del error de A. En las otras lenguas se mantiene dentro de ±5 % del modelo publicado.",
+      "que_sigue": "Ajustar la cara y mejorar los videos generados."
+    },
+    {
+      "fecha": "2026-12-07",
+      "titulo": "Primer ajuste, solo con LSCh",
+      "resumen": "El error baja entre 5 % y 14 % frente al modelo publicado, pero el modelo olvida las otras lenguas.",
+      "que_se_hizo": "Se ajustaron las redes de manos y cuerpo de SignSparK solo con LSCh (estrategia A).",
+      "por_que": "Es la forma más directa de adaptar el modelo y sirve de referencia para la estrategia B.",
+      "que_resulto": "El error bajó en las cuatro métricas de test. En CSL-Daily y How2Sign, en cambio, subió entre 12 % y 31 %. La ventaja sobre la interpolación lineal no es concluyente.",
+      "que_sigue": "Mezclar datos de otras lenguas durante el ajuste."
+    },
+    {
+      "fecha": "2026-12-06",
+      "titulo": "Poses extraídas para todo el corpus de LSCh",
+      "resumen": "Quedaron 8.153 clips listos para entrenar, separados por persona.",
+      "que_se_hizo": "Se extrajeron las poses 3D de cuerpo, manos y cara de todo el corpus, con las herramientas que describen los autores de SignSparK.",
+      "por_que": "El modelo se ajusta con poses, no con video. Usar la misma extracción evita que LSCh llegue en un formato distinto al de las otras lenguas.",
+      "que_resulto": "Quedaron 8.153 clips de 36 personas: 27 en entrenamiento, 4 en validación y 5 en test.",
+      "que_sigue": "Ajustar SignSparK con estos datos."
+    },
+    {
+      "fecha": "2026-11-29",
+      "titulo": "La réplica de SignSparK coincide con los autores",
+      "resumen": "Una convención en la medición de las manos explicaba la diferencia de 15 % que quedaba.",
+      "que_se_hizo": "Se agregó al código de evaluación la convención de pose media de la mano que usan los autores.",
+      "por_que": "El error JPE de mano salía cerca de 15 % más alto que el publicado, mientras las demás métricas coincidían.",
+      "que_resulto": "Con la convención correcta coinciden todas las filas de PHOENIX-2014T, y las de CSL-Daily en el mejor caso quedan a 1 % o menos. Queda una diferencia sin explicar en el JPE de mano de CSL-Daily con señas de entrenamiento.",
+      "que_sigue": "Usar esta misma convención en todas las evaluaciones de LSCh."
+    }
+  ]
+}

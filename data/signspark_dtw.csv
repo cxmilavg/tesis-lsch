@@ -1,0 +1,9 @@
+Corpus,Señas del diccionario,Fuente,PA cuerpo,PA mano,JPE cuerpo,JPE mano
+PHOENIX-2014T,Entrenamiento,Autores,5.52,1.08,4.87,5.14
+PHOENIX-2014T,Entrenamiento,Réplica,5.51,1.08,4.87,5.13
+PHOENIX-2014T,Mejor caso,Autores,3.37,0.72,2.94,3.38
+PHOENIX-2014T,Mejor caso,Réplica,3.37,0.72,2.94,3.38
+CSL-Daily,Entrenamiento,Autores,6.77,1.22,6.09,6.24
+CSL-Daily,Entrenamiento,Réplica,6.77,1.22,6.06,6.53
+CSL-Daily,Mejor caso,Autores,4.39,0.84,3.76,4.34
+CSL-Daily,Mejor caso,Réplica,4.35,0.84,3.75,4.36

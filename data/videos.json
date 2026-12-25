@@ -1,0 +1,92 @@
+{
+  "comparaciones": [
+    {
+      "id": "fecha",
+      "seccion": "video",
+      "titulo": "Video principal",
+      "frase": "Hoy es veintitrés de diciembre del dos mil veintiséis.",
+      "glosas": ["PRO1", "HOY", "VEINTITRES", "DICIEMBRE", "DOS_MIL", "VEINTISEIS"],
+      "pie": "Video generado solo desde la frase. Las glosas son del traductor, con las reglas para números, nombres y lugares.",
+      "paneles": [
+        { "etiqueta": "Avatar generado", "archivo": "texto-fecha.mp4" }
+      ]
+    },
+    {
+      "id": "poses-extraidas",
+      "seccion": "poses",
+      "pie": "Malla 3D de cuerpo, manos y cara (SMPL-X) extraída de un clip del corpus, con las manos estimadas por WiLoR. El video original no se muestra, para proteger a la persona.",
+      "paneles": [
+        { "etiqueta": "Poses extraídas de un clip del corpus", "archivo": "poses-extraidas.mp4" }
+      ]
+    },
+    {
+      "id": "nombre-deletreado",
+      "seccion": "texto",
+      "titulo": "Nombre deletreado",
+      "frase": "Mi nombre es Camila Vera y nací en 2002",
+      "glosas": ["PRO1", "NOMBRE", "DT(CAMILA)", "ESPACIO_ENTRE_NOMBRES", "DT(V)", "DT(E)", "DT(R)", "DT(A)", "NACER", "DOS_MIL", "DOS"],
+      "pie": "Glosas generadas por el traductor, con reglas. DT marca lo que se deletrea con la mano.",
+      "paneles": [
+        { "etiqueta": "Avatar generado", "archivo": "texto-nombre-deletreado.mp4" }
+      ]
+    },
+    {
+      "id": "nombre-edad",
+      "seccion": "texto",
+      "titulo": "Nombre y edad",
+      "frase": "Me llamo Juan y tengo 30 años",
+      "glosas": ["NOMBRE_EN_SEÑAS", "TENER", "TREINTA", "AÑOS"],
+      "pie": "Glosas generadas por el traductor, con reglas. El nombre Juan no aparece en ellas.",
+      "paneles": [
+        { "etiqueta": "Avatar generado", "archivo": "texto-nombre-edad.mp4" }
+      ]
+    },
+    {
+      "id": "lugar",
+      "seccion": "texto",
+      "titulo": "Nombre y lugar",
+      "frase": "Mi amiga Josefina vive en Valparaíso",
+      "glosas": ["PRO1", "AMIGO", "VIVIR", "SEÑA_PERSONAL_(Valparaiso)"],
+      "pie": "Glosas generadas por el traductor, con reglas. El nombre Josefina no aparece en ellas.",
+      "paneles": [
+        { "etiqueta": "Avatar generado", "archivo": "texto-lugar.mp4" }
+      ]
+    },
+    {
+      "id": "corpus-velocidad",
+      "seccion": "modos",
+      "titulo": "Velocidad reducida",
+      "frase": "Velocidad reducida, le piden pruebas, entrega licencia de conducir",
+      "glosas": ["VELOCIDAD", "DESPACIO", "PRUEBA", "LISTO_2", "DAR_CREDENCIAL"],
+      "pie": "La misma frase con dos fuentes de poses clave: el video real y las señas del diccionario. Las glosas son las del diccionario.",
+      "paneles": [
+        { "etiqueta": "Con poses clave reales", "archivo": "corpus-velocidad-poses.mp4" },
+        { "etiqueta": "Con señas del diccionario", "archivo": "corpus-velocidad-diccionario.mp4" }
+      ]
+    },
+    {
+      "id": "corpus-primero",
+      "seccion": "modos",
+      "titulo": "El primero",
+      "frase": "Ese, el primero, ese, sí.",
+      "glosas": ["INDICAR", "PRIMERO", "ESTE", "SI"],
+      "pie": "La misma frase con dos fuentes de poses clave: el video real y las señas del diccionario. Las glosas son las del diccionario.",
+      "paneles": [
+        { "etiqueta": "Con poses clave reales", "archivo": "corpus-primero-poses.mp4" },
+        { "etiqueta": "Con señas del diccionario", "archivo": "corpus-primero-diccionario.mp4" }
+      ]
+    },
+    {
+      "id": "corpus-si-no",
+      "seccion": "modos",
+      "titulo": "Sí o no",
+      "frase": "Sí o no",
+      "glosas": ["SI", "NO"],
+      "pie": "La misma frase con dos fuentes de poses clave: el video real y las señas del diccionario. Las glosas son las del diccionario.",
+      "paneles": [
+        { "etiqueta": "Con poses clave reales", "archivo": "corpus-si-no-poses.mp4" },
+        { "etiqueta": "Con señas del diccionario", "archivo": "corpus-si-no-diccionario.mp4" }
+      ]
+    }
+  ]
+}
