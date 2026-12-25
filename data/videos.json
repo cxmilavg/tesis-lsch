@@ -14,9 +14,10 @@
     {
       "id": "poses-extraidas",
       "seccion": "poses",
-      "pie": "Malla 3D de cuerpo, manos y cara (SMPL-X) extraída de un clip del corpus, con las manos estimadas por WiLoR. El video original no se muestra, para proteger a la persona.",
+      "pie": "Un clip del corpus y las poses que se extrajeron de él. La malla 3D (SMPL-X) incluye cuerpo, manos y cara, y está dibujada sobre el mismo video. Las manos se estimaron con WiLoR.",
       "paneles": [
-        { "etiqueta": "Poses extraídas de un clip del corpus", "archivo": "poses-extraidas.mp4" }
+        { "etiqueta": "Video original", "archivo": "poses-original.mp4" },
+        { "etiqueta": "Poses extraídas", "archivo": "poses-malla.mp4" }
       ]
     },
     {

@@ -20,7 +20,7 @@ La página pide a los buscadores que no la muestren (`noindex`). Para que aparez
 
 ## Agregar un video
 
-Solo renders del avatar: nunca videos, fotos ni identificadores de informantes.
+Usa renders del avatar. No publiques videos ni fotos de informantes sin su autorización, ni sus identificadores.
 
 1. Prepara el archivo. El script crea el `.mp4` y su portada `.webp` en `assets/videos/`:
 
