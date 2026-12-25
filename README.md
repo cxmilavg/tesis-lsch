@@ -16,7 +16,11 @@ Abre http://localhost:8000. No sirve abrir `index.html` con doble clic, ni `pyth
 2. En **Settings > Pages**, elige `Deploy from a branch`, rama `main`, carpeta `/ (root)`.
 3. El sitio queda en `usuario.github.io/repositorio/`.
 
-La página pide a los buscadores que no la muestren (`noindex`). Para que aparezca, borra esa línea en `index.html`. Para mostrar los botones Código y Documento, escribe su enlace en `href`.
+Para mostrar los botones Código y Documento, escribe su enlace en `href`.
+
+## Cambiar el título, la autoría o la fecha
+
+Hazlo en tres partes de `index.html`: los datos del inicio del archivo (los leen buscadores y asistentes para citar), el encabezado y el pie.
 
 ## Agregar un video
 
