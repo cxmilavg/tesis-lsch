@@ -163,6 +163,11 @@ sup { line-height: 0; }
 .ficha dd ul { padding-left: 1.1em; }
 .cierre { padding: 24px var(--margen); border-top: 1px solid var(--linea); color: var(--tinta-2); font-size: .9rem; text-align: center; }
 
+.referencias { max-width: 720px; margin: 0 auto 24px; padding-bottom: 24px; border-bottom: 1px solid var(--linea); text-align: left; }
+.referencias h2 { margin-bottom: 8px; color: var(--tinta); font-size: 1.2rem; }
+.referencias p + p { margin-top: 6px; }
+.referencias a { overflow-wrap: anywhere; }
+
 /* Pestañas */
 .pestanas { display: flex; gap: 4px; overflow-x: auto; border-bottom: 1px solid var(--linea); margin-bottom: 20px; }
 .pestanas button { flex: none; padding: 10px 14px; border: 0; border-bottom: 2px solid transparent; background: none; color: var(--tinta-2); font: 400 .92rem var(--sans); cursor: pointer; }

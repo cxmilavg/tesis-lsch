@@ -101,7 +101,7 @@
       <div class="columna">
         <p class="tema">Resumen</p>
         <h2 id="t-resumen">El modelo se adapta a la LSCh, pero aún no supera con claridad a una interpolación simple</h2>
-        <p>Esta tesis busca que un avatar 3D produzca Lengua de Señas Chilena (LSCh) desde una frase en español. El punto de partida es SignSparK, un modelo publicado y entrenado con otras lenguas de señas.</p>
+        <p>Esta tesis busca que un avatar 3D produzca Lengua de Señas Chilena (LSCh) desde una frase en español. El punto de partida es <a href="https://cogvis-cvssp.github.io/papers/signspark/">SignSparK</a> (<a href="#ref-signspark">Low et al., 2026</a>), un modelo publicado y entrenado con otras lenguas de señas.</p>
         <p>El trabajo siguió este orden: comprobar que la réplica da las cifras de los autores, extraer las poses del corpus chileno, ajustar el modelo con ellas y corregir los problemas que se veían en los videos. Después se ajustó un traductor de español a glosas, para poder partir solo de texto.</p>
       </div>
       <div class="ancho">
@@ -117,7 +117,7 @@
       <div class="columna">
         <p class="tema">01 · Punto de partida</p>
         <h2 id="t-signspark">SignSparK completa el movimiento entre poses clave, y su réplica coincide con los autores salvo en un caso</h2>
-        <p>De cada seña, SignSparK recibe tres poses clave: inicio, mitad y final. Con ellas genera los cuadros que faltan mediante <i lang="en">flow matching</i>, incluida la transición a la seña siguiente.</p>
+        <p>Los resultados de esta página se basan en <a href="https://cogvis-cvssp.github.io/papers/signspark/">SignSparK</a> (<a href="#ref-signspark">Low et al., 2026</a>), un modelo de la Universidad de Surrey. De cada seña recibe tres poses clave: inicio, mitad y final. Con ellas genera los cuadros que faltan mediante <i lang="en">flow matching</i>, incluida la transición a la seña siguiente.</p>
       </div>
       <div class="ancho">
         <figure class="poses">
@@ -312,6 +312,11 @@
   </main>
 
   <footer class="cierre">
+    <div class="referencias">
+      <h2>Referencia</h2>
+      <p id="ref-signspark">Low, J., Symeonidis-Herzig, A., Ivashechkin, M., Sincan, O. M. y Bowden, R. (2026). SignSparK: Efficient multilingual sign language production via sparse keyframe learning. En <i>European Conference on Computer Vision (ECCV)</i>. <a href="https://arxiv.org/abs/2603.10446">https://arxiv.org/abs/2603.10446</a></p>
+      <p><a href="https://cogvis-cvssp.github.io/papers/signspark/">Página del proyecto</a> · <a href="https://github.com/JianHe0628/SignSparK">Código</a></p>
+    </div>
     <p>Camila Vera y Ana Aguilera · Universidad de Chile · Universidad de Valparaíso · 2026</p>
     <p>Trabajo en desarrollo: las cifras pueden cambiar.</p>
   </footer>
